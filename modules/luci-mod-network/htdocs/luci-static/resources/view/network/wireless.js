@@ -1020,6 +1020,11 @@ return view.extend({
 				o = ss.taboption('general', CBIWifiFrequencyValue, '_freq', '<br />' + _('Operating frequency'), _('Some channels may be restricted to Indoor Only use by your Regulatory Domain. Make sure to follow this advice if a channel is reported as such.'));
 				o.ucisection = s.section;
 
+				o = ss.taboption('general', form.Value, 'channels', _('Limit auto scan channels'),
+					_('Space seperated or list range of channels with an hyphen'));
+				o.optional = true;
+				o.depends({'_freq': 'auto', '!contains': true});
+
 				if (hwtype == 'mac80211') {
 					o = ss.taboption('general', form.Flag, 'acs_exclude_dfs', _('Exclude DFS channels'), _('Automatic channel selection skips the DFS channels. These need a radar check of 1 to 10 minutes before the access point starts, and the access point has to leave the channel when a radar is detected. Where all 5 GHz channels are DFS channels, no channel is found then.'));
 					o.depends({'_freq': /,5g,auto$/});
