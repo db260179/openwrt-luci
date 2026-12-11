@@ -1037,6 +1037,15 @@ return view.extend({
 				o.depends({'_freq': 'auto', '!contains': true});
 				o.depends('background_radar', '1');
 
+				o = ss.taboption('advanced', form.ListValue, 'log_level', _('Log level'), _('Set the daemon log level.'));
+				o.value('0', _('0 - Verbose Debugging'));
+				o.value('1', _('1 - Debugging'));
+				o.value('2', _('2 - Informational Messages'));
+				o.value('3', _('3 - Notification'));
+				o.value('4', _('4 - Warning'));
+				o.default = '2';
+				o.rmempty = true;
+
 				if (hwtype == 'mac80211') {
 					o = ss.taboption('general', form.Flag, 'acs_exclude_dfs', _('Exclude DFS channels'), _('Automatic channel selection skips the DFS channels. These need a radar check of 1 to 10 minutes before the access point starts, and the access point has to leave the channel when a radar is detected. Where all 5 GHz channels are DFS channels, no channel is found then.'));
 					o.depends({'_freq': /,5g,auto$/});
